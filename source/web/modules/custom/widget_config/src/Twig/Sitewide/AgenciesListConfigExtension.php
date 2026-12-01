@@ -98,7 +98,7 @@ class AgenciesListConfigExtension extends AbstractExtension {
     $agency_list .= "</div>";
     $agency_list .= "<div class='agency-list-nav'><a id='prev1'>Prev</a><a  id='next1'>Next</a>";
     $agency_list .= "<a href='/".$all_agency_url."' id='citywide_all_agencies'>CITYWIDE ALL AGENCIES</a></div>";
-    $agency_list .= "<div class='agency-list-close'><a role='button'>x Close</a></div>";
+    $agency_list .= "<div class='agency-list-close'><a tabindex='0' aria-label='Close' role='button'>x Close</a></div>";
     $agency_list .= "</div></div>";
 
 //$edc_agencies
@@ -130,7 +130,7 @@ class AgenciesListConfigExtension extends AbstractExtension {
         <div class='agency-list-nav'><a id='prev2'>Prev</a><a  id='next2'>Next</a>
         <a href='/spending_landing" . '/yeartype/B/year/'.$current_fy_year ."/datasource/checkbook_oge/agency/9000"."' id='citywide_all_agencies'>OTHER GOVERNMENT ENTITIES</a>
         </div>
-    <div class='agency-list-close'><a role='button'>x Close</a></div>
+    <div class='agency-list-close'><a tabindex='0' aria-label='Close' role='button'>x Close</a></div>
   </div>
 </div>";
 

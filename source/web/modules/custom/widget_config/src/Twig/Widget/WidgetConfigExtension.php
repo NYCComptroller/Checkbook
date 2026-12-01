@@ -275,13 +275,12 @@ class WidgetConfigExtension extends AbstractExtension
   //Grid View / print / export
   public function gridPrintExport($node)
   {
-    //var_dump($node->widgetConfig->gridConfig->domain);
-    $output = '<span class="grid_print" id="printgrid" title="Display a printer-friendly version of this page.">Printer Friendly Version</span>
-     <div class="grid">
-     <span class="grid_export" exportid="'.$node->nid.'">EXPORT</span>
+    $output = '<span class="grid_print" id="printgrid" role="button" tabindex="0" title="Display a printer-friendly version of this page.">Printer Friendly Version</span>
+    <div class="grid">
+    <span class="grid_export" exportid="'.$node->nid.'" role="button" tabindex="0">EXPORT</span>
     </div>';
-    return $output;
 
+    return $output;
   }
 
   //Grid View custom

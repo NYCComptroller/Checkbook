@@ -1,22 +1,32 @@
+
 {{ attach_library('widget_config/top-navigation') }}
 
 {% macro item(name, dollar_amount, link, active, indicator, menu) %}
   {% set is_active = active == true ? true : isEdcTopNavigationItemActive(name|lower) %}
-  <div class="top-navigation--item {{ name|lower|replace({' ':'', '/':'', '(':'', ')':''})  }} {{ is_active ? 'active' : ''}}">
+
+  <div class="top-navigation--item {{ name|lower|replace({' ':'', '/':'', '(':'', ')':''}) }} {{ is_active ? 'active' : '' }}">
+
     {% if link == false %}
-      <div aria-label="{{ name }} {{ dollar_amount }}" class="top-navigation--item-label">
-        <span aria-hidden="true" class="top-nav-domain-label">{{ name }}</span>
-        <span aria-hidden="true" class="top-navigation--item-dollar_amount">
+      {# Non-clickable item: expose visible text to screen readers. #}
+      <div class="top-navigation--item-label">
+        <span class="top-nav-domain-label">{{ name }}</span>
+        <span class="top-navigation--item-dollar_amount">
           {{ dollar_amount }}
         </span>
       </div>
     {% else %}
-      <a aria-label="{{ name }} {{ dollar_amount }}" class="top-navigation--item-label display-block text-no-underline" href="{{ link }}">
-        <span aria-hidden="true" class="top-nav-domain-label">{{ name }}</span>
+      {# Clickable item: retain the accessible link name. #}
+      <a aria-label="{{ name }} {{ dollar_amount }}"
+         class="top-navigation--item-label display-block text-no-underline"
+         href="{{ link }}">
+        <span aria-hidden="true" class="top-nav-domain-label">
+          {{ name }}
+        </span>
         <span aria-hidden="true" class="top-navigation--item-dollar_amount">
           {{ dollar_amount }}
         </span>
       </a>
+
       {% if menu %}
         <div class="indicator-menu">
           <div class="top-navigation-item--menu position-absolute text-left z-top display-none">
@@ -26,10 +36,11 @@
       {% endif %}
     {% endif %}
 
-    {# Show indicator if item is active or by force (indicator == true in array) #}
+    {# Show indicator if item is active or explicitly enabled. #}
     {% if indicator == true or is_active == true %}
       <div class="indicator-active"></div>
     {% endif %}
+
   </div>
 {% endmacro item %}
 
@@ -40,7 +51,7 @@
 
 <div class="top-navigation">
 
-  <!-- Tooltip -->
+  {# Tooltip #}
   <div class="display-flex flex-column margin-bottom-2px">
     <div class="top-navigation--tooltip flex-align-self-end position-relative text-center">
       <div class="top-navigation--tooltip-content text-left position-absolute display-none">
@@ -48,27 +59,42 @@
         either the Spending or Contract Domains
         <div class="top-navigation--tooltip-content-bottom position-absolute"></div>
       </div>
+
       <a class="top-navigation--tooltip-trigger text-no-underline">
         {{ page_type }} Featured Dashboard
       </a>
     </div>
   </div>
 
-  <!-- Items -->
+  {# Navigation items #}
   <div class="display-flex flex-justify">
+
     <div class="display-flex top-navigation--section-first">
       {% for item in first_section %}
-        {{ _self.item(item.label, item.dollar_amount, item.link, item.active) }}
+        {{ _self.item(
+          item.label,
+          item.dollar_amount,
+          item.link,
+          item.active
+        ) }}
       {% endfor %}
     </div>
 
     <div class="display-flex top-navigation--section-second">
       {% for item in second_section %}
         <div>
-          {{ _self.item(item.label, item.dollar_amount, item.link, item.active, item.indicator, item.menu) }}
+          {{ _self.item(
+            item.label,
+            item.dollar_amount,
+            item.link,
+            item.active,
+            item.indicator,
+            item.menu
+          ) }}
         </div>
       {% endfor %}
     </div>
+
   </div>
 
 </div>

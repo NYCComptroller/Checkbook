@@ -390,7 +390,7 @@ class SmartSearchExtension extends AbstractExtension
         $output .= '<input class="smartsearch-filter-checkboxes" type="checkbox" onclick="return applySearchFilters();" id="' . $id . '" ' . $checked . $disabled . ' facet="' . $facet_name . '" value="' .
           htmlentities(urlencode($facet_value)) . '" />';
         $output .= '<label tabindex="0" class="label-filter-checkbox" for="' . $id . '">'
-          . '<span class="visually-hidden">' . htmlspecialchars((string)$facet_result_title, ENT_QUOTES, 'UTF-8') . '</span>'
+          . '<span class="visually-hidden">' . htmlspecialchars((string)$facet_result_title, ENT_QUOTES, 'UTF-8') . ', ' . number_format($count) . ' results</span>'
           . '</label></div>'
           . '<div class="number"><span' . $active . '>' . number_format($count) . '</span></div>'
           . '<div class="name">' . htmlentities($facet_result_title) . '</div>'
@@ -449,7 +449,7 @@ class SmartSearchExtension extends AbstractExtension
                 $output .= '<input type="checkbox" onclick="return applySearchFilters();" id="' . $id . '" ' . $checked . ' facet="' . $sub_facet_name . '" value="' .
                   htmlentities(urlencode($sub_facet_value)) . '" />';
               }
-              $output .= '<label for="' . $id . '">'
+              $output .= '<label tabindex="0" for="' . $id . '">'
                 . '<span class="visually-hidden">' . htmlspecialchars((string)$facet_result_title, ENT_QUOTES, 'UTF-8') . '</span>'
                 . '</label>'
                 . '</div>'

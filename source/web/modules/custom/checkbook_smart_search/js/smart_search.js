@@ -695,9 +695,52 @@ function getCheckboxAttributes(domain, array_domains) {
       }
     });
     }
-  }
+  };
 
+  Drupal.behaviors.tabSubmitSubFilterCheckboxes = {
+    attach: function (context, settings) {
+      $(once('subFilterKeyboard', '.smart-search-right .sub-category label[for]', context))
+        .on('keydown', function (e) {
+          if (e.key !== ' ' && e.key !== 'Enter') {
+            return;
+          }
+          e.preventDefault(); // stop Space from scrolling the page
+          const input = document.getElementById(this.getAttribute('for'));
+          if (input && !input.disabled) {
+            // Native click toggles the checked state first, then fires the existing
+            // click handler (applySearchFilters), so the new value is included.
+            input.click();
+          }
+        });
+    }
+  };
+
+  // Make sure the scrollable filter widget wrapper has a role and an aria-label to control unwanted 
+  // announcement of all filter checkbox labels
+  function applyGroupRole(container) {
+    container.querySelectorAll('.mCustomScrollBox').forEach(function (box) {
+      var section = box.closest('.filter-content');
+      var title = section && section.querySelector('.filter-title');
+      var name = title ? title.textContent.replace(/\s+/g, ' ').trim() : '';
+
+      if (box.getAttribute('role') !== 'group') box.setAttribute('role', 'group');
+      if (name && box.getAttribute('aria-label') !== name) box.setAttribute('aria-label', name);
+    });
+  }
   
+  Drupal.behaviors.smartSearchFacetGroupRole = {
+    attach: function (context) {
+      once('smart-search-group-role', '.smart-search-right', context).forEach(function (container) {
+        applyGroupRole(container);
+
+        // mCustomScrollbar may build its markup after attach runs,
+        // and facets re-render on filtering, so watch for changes.
+        new MutationObserver(function () {
+          applyGroupRole(container);
+        }).observe(container, { childList: true, subtree: true });
+      });
+    }
+  };
 
 })(jQuery, Drupal, once, drupalSettings);
 
@@ -843,4 +886,3 @@ function addCommas(nStr) {
 function htmlEntities(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
-

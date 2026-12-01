@@ -772,7 +772,7 @@ function widget_data_tables_theme($existing, $type, $theme, $path) {
  */
 function widget_data_tables_export_link($node) {
   $nid = widget_unique_identifier($node);
-	return widget_data_tables_alerts_link($node)." <span class=export exportid={$nid}>Export</span>";
+	return widget_data_tables_alerts_link($node).' <span class="export" exportid="' . $nid . '" role="button" tabindex="0">Export</span>';
 }
 
 /**
@@ -782,7 +782,7 @@ function widget_data_tables_export_link($node) {
  */
 function widget_data_tables_alerts_link($node){
     $nid = widget_unique_identifier($node);
-    return "<span class=alerts alertsid={$nid}>Schedule Alert</span>";
+    return '<span class="alerts" alertsid="{$nid}" role="button" tabindex="0">Schedule Alert</span>';
 }
 
 /**
